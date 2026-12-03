@@ -1,0 +1,2130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festival English - Balloon Challenge</title>
+
+<style>
+:root {
+    --purple: #713ac5;
+    --pink: #ec4899;
+    --yellow: #ffcf4b;
+    --blue: #38bdf8;
+    --green: #16a36b;
+    --ink: #30234c;
+    --cream: #fff9eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Malgun Gothic", Arial, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 20%, #ffffff90 2px, transparent 3px),
+        radial-gradient(circle at 80% 60%, #ffffff90 2px, transparent 3px),
+        linear-gradient(135deg, #fce7f3, #e9d5ff, #dbeafe, #fef3c7);
+    background-size: 65px 65px, 90px 90px, 100% 100%;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:focus-visible, input:focus-visible {
+    outline: 4px solid #38bdf8;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .65;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* FESTIVAL DECORATIONS */
+
+.bunting {
+    display: flex;
+    justify-content: space-around;
+    overflow: hidden;
+    height: 43px;
+    border-top: 3px solid #7652a6;
+}
+
+.flag {
+    width: 45px;
+    height: 39px;
+    flex-shrink: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.flag:nth-child(4n+1) { background: #ff6392; }
+.flag:nth-child(4n+2) { background: #ffd166; }
+.flag:nth-child(4n+3) { background: #8b5cf6; }
+.flag:nth-child(4n+4) { background: #38bdf8; }
+
+.app {
+    width: min(960px, 94%);
+    margin: 0 auto 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.brand {
+    font-weight: 900;
+    color: var(--purple);
+    font-size: 17px;
+}
+
+.sound-btn {
+    background: white;
+    border: 2px solid #ddd6fe;
+    border-radius: 30px;
+    padding: 9px 14px;
+    color: var(--purple);
+    font-weight: bold;
+}
+
+.marquee {
+    text-align: center;
+    padding: 26px 15px;
+    background: linear-gradient(120deg, #713ac5, #c026d3, #ec4899);
+    color: white;
+    border: 6px solid var(--yellow);
+    border-radius: 25px;
+    box-shadow: 0 8px 0 #9a6acb55;
+    position: relative;
+}
+
+.marquee::before,
+.marquee::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 9px;
+    background: radial-gradient(circle, #fff4ac 3px, transparent 4px);
+    background-size: 23px 9px;
+}
+
+.marquee::before { top: 7px; }
+.marquee::after { bottom: 7px; }
+
+.marquee h1 {
+    margin: 7px 0;
+    font-size: clamp(27px, 5vw, 47px);
+    text-shadow: 2px 4px 0 #51229a;
+}
+
+.marquee p {
+    margin: 8px 0;
+    font-weight: bold;
+    color: #fff5c4;
+}
+
+.progress-area {
+    background: #ffffffb0;
+    border-radius: 18px;
+    padding: 15px;
+    margin: 22px 0;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    height: 12px;
+    background: #e9ddfa;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #a855f7, #ec4899, #fbbf24);
+    transition: width .4s;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.step {
+    text-align: center;
+    padding: 9px 3px;
+    border-radius: 10px;
+    background: #f2edf9;
+    color: #796c8f;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.step.active {
+    background: var(--purple);
+    color: white;
+}
+
+.step.done {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* COMMON PANELS */
+
+.panel {
+    background: #fffdf9;
+    border: 3px solid white;
+    border-radius: 25px;
+    padding: clamp(18px, 4vw, 32px);
+    box-shadow: 0 10px 30px #6343a21c;
+    animation: enter .35s ease;
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    margin: 0 0 10px;
+    color: var(--purple);
+    font-size: clamp(23px, 4vw, 30px);
+}
+
+.subtitle {
+    color: #6b607c;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.korean {
+    font-size: 13px;
+    color: #786b8c;
+}
+
+.center {
+    text-align: center;
+}
+
+.primary, .secondary {
+    border: 0;
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-weight: bold;
+    transition: transform .15s;
+}
+
+.primary {
+    color: white;
+    background: linear-gradient(120deg, #7c3aed, #db2777);
+    box-shadow: 0 5px 0 #6025a1;
+}
+
+.secondary {
+    color: var(--purple);
+    background: #ede9fe;
+    box-shadow: 0 4px 0 #d8b4fe;
+}
+
+.primary:hover:not(:disabled),
+.secondary:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.ticket {
+    max-width: 440px;
+    margin: 25px auto;
+    background: #fff1b8;
+    border: 3px dashed #e7aa24;
+    border-radius: 14px;
+    padding: 20px;
+    transform: rotate(-2deg);
+}
+
+.ticket h3 {
+    letter-spacing: 3px;
+    color: #946200;
+    margin: 5px 0 14px;
+}
+
+.ticket p {
+    margin: 8px;
+}
+
+.big-emoji {
+    font-size: 65px;
+    margin: 12px 0;
+}
+
+/* READING */
+
+.reading-box {
+    background: #fff8e5;
+    border-left: 6px solid #f5b82e;
+    padding: 22px;
+    border-radius: 12px;
+    line-height: 2.15;
+    font-size: clamp(16px, 2.5vw, 19px);
+    margin-top: 22px;
+}
+
+.target-word {
+    display: inline;
+    border: 0;
+    border-radius: 5px;
+    background: #fce7f3;
+    color: #9d174d;
+    padding: 2px 5px;
+    font-weight: bold;
+    text-decoration: underline dotted;
+}
+
+.target-word.seen {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.word-popup {
+    background: #f3e8ff;
+    border: 2px solid #d8b4fe;
+    border-radius: 15px;
+    padding: 18px;
+    margin-top: 18px;
+    min-height: 105px;
+    line-height: 1.7;
+}
+
+.word-popup strong {
+    color: var(--purple);
+    font-size: 20px;
+}
+
+/* FLASHCARDS */
+
+.card-count {
+    color: var(--purple);
+    font-weight: bold;
+    margin: 18px 0 10px;
+}
+
+.flashcard {
+    position: relative;
+    min-height: 310px;
+    border: 3px solid #d8b4fe;
+    border-radius: 24px;
+    background: linear-gradient(140deg, #fdf2f8, #ede9fe);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #ddd0ef;
+}
+
+.flashcard.revealed {
+    background: linear-gradient(140deg, #fff7d6, #fce7f3);
+    border-color: #f3b846;
+}
+
+.flash-icon {
+    font-size: 49px;
+}
+
+.flash-expression {
+    font-size: clamp(25px, 5vw, 39px);
+    font-weight: 900;
+    color: var(--purple);
+    margin: 15px 0;
+}
+
+.flash-meaning {
+    font-size: 22px;
+    font-weight: bold;
+    color: #be185d;
+    margin: 6px 0;
+}
+
+.flash-definition {
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+.example-box {
+    background: #ffffffb0;
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 17px;
+    line-height: 1.6;
+    width: 100%;
+}
+
+.example-box strong {
+    color: #be185d;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e9d5ff;
+}
+
+.dot.current {
+    background: #a855f7;
+}
+
+.dot.learned {
+    background: #22c55e;
+}
+
+/* BALLOON GAME */
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #f3e8ff;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.question-box {
+    background: #fff6d6;
+    border: 2px solid #f3d078;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+}
+
+.question-type {
+    font-size: 12px;
+    color: #926700;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.question-text {
+    font-size: clamp(18px, 3vw, 23px);
+    line-height: 1.6;
+    font-weight: bold;
+    margin: 12px 0 3px;
+}
+
+.awning {
+    height: 38px;
+    border-radius: 15px 15px 5px 5px;
+    margin-top: 20px;
+    background: repeating-linear-gradient(
+        90deg,
+        #ec4899 0px,
+        #ec4899 55px,
+        #fff5da 55px,
+        #fff5da 110px
+    );
+    border: 3px solid #dba0c2;
+    box-shadow: 0 5px 0 #b96b9840;
+}
+
+.booth {
+    position: relative;
+    background:
+        radial-gradient(circle, #ffffff90 2px, transparent 3px),
+        linear-gradient(#e0f2fe, #f5e8ff);
+    background-size: 28px 28px, 100% 100%;
+    border-left: 7px solid #c084fc;
+    border-right: 7px solid #c084fc;
+    border-bottom: 10px solid #9b5ac9;
+    border-radius: 0 0 15px 15px;
+    padding: 25px 12px 10px;
+    overflow: hidden;
+}
+
+.balloon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.balloon-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-height: 152px;
+}
+
+.balloon {
+    width: min(100%, 215px);
+    min-height: 120px;
+    border-radius: 48% 48% 45% 45%;
+    border: 2px solid #ffffff70;
+    color: #352449;
+    font-weight: 900;
+    font-size: clamp(14px, 2.6vw, 18px);
+    padding: 15px 13px;
+    position: relative;
+    box-shadow: inset -10px -12px 0 #0000000b,
+                0 6px 8px #69459720;
+    transition: transform .2s;
+    line-height: 1.35;
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    width: 15%;
+    height: 20%;
+    border-radius: 50%;
+    background: #ffffff70;
+    top: 13%;
+    left: 14%;
+    transform: rotate(35deg);
+    pointer-events: none;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: calc(50% - 7px);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 12px solid var(--balloon-color);
+}
+
+.balloon:hover:not(:disabled) {
+    transform: scale(1.06) rotate(-2deg);
+}
+
+.balloon-string {
+    height: 24px;
+    width: 2px;
+    background: #8d729c;
+    margin-top: 9px;
+}
+
+.balloon.red {
+    --balloon-color: #f9a8d4;
+    background: linear-gradient(135deg, #fbcfe8, #f472b6);
+}
+
+.balloon.blue {
+    --balloon-color: #7dd3fc;
+    background: linear-gradient(135deg, #bae6fd, #38bdf8);
+}
+
+.balloon.yellow {
+    --balloon-color: #facc15;
+    background: linear-gradient(135deg, #fef08a, #fbbf24);
+}
+
+.balloon.green {
+    --balloon-color: #86efac;
+    background: linear-gradient(135deg, #bbf7d0, #4ade80);
+}
+
+.balloon.wrong {
+    animation: shake .4s ease;
+    opacity: .35;
+    filter: grayscale(.6);
+}
+
+.balloon.popped {
+    animation: pop .35s forwards;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-9px); }
+    75% { transform: translateX(9px); }
+}
+
+@keyframes pop {
+    0% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(1.18); opacity: 1; }
+    100% { transform: scale(.1); opacity: 0; }
+}
+
+.pop-star {
+    position: absolute;
+    top: 20px;
+    font-size: 65px;
+    animation: starAppear .45s ease;
+}
+
+@keyframes starAppear {
+    from { transform: scale(0) rotate(-30deg); }
+    to { transform: scale(1) rotate(0); }
+}
+
+.dart-launcher {
+    text-align: center;
+    padding: 10px 0 0;
+    font-size: 35px;
+}
+
+.dart-launcher small {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--purple);
+}
+
+.flying-dart {
+    position: fixed;
+    font-size: 37px;
+    z-index: 998;
+    pointer-events: none;
+    transition: left .28s ease-out, top .28s ease-out;
+}
+
+.feedback {
+    margin-top: 18px;
+    border-radius: 13px;
+    padding: 16px;
+    line-height: 1.7;
+    min-height: 58px;
+    background: #f5f0fb;
+}
+
+.feedback.correct {
+    background: #dcfce7;
+    border: 2px solid #86efac;
+    color: #166534;
+}
+
+.feedback.incorrect {
+    background: #fff1db;
+    border: 2px solid #f6cc83;
+    color: #854d0e;
+}
+
+/* FINAL MISSION */
+
+.final-input {
+    width: 100%;
+    padding: 17px;
+    border: 3px solid #d8b4fe;
+    border-radius: 13px;
+    font-size: 20px;
+    text-align: center;
+    color: var(--purple);
+    background: white;
+    margin-top: 22px;
+}
+
+.final-input:disabled {
+    background: #f5f3ff;
+}
+
+.hint-text {
+    color: #9a3412;
+    background: #fff7ed;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+/* RESULTS */
+
+.score-circle {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    margin: 20px auto;
+    background: linear-gradient(135deg, #fbbf24, #fb923c);
+    border: 8px solid #fff1b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #713f12;
+    box-shadow: 0 6px 0 #d9a136;
+}
+
+.score-circle strong {
+    font-size: 42px;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.result-table th,
+.result-table td {
+    padding: 13px 7px;
+    border-bottom: 1px solid #e9d5ff;
+    text-align: center;
+}
+
+.result-table th {
+    background: #f3e8ff;
+    color: var(--purple);
+}
+
+.result-table td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
+
+.status-good {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.status-review {
+    color: #b45309;
+    font-weight: bold;
+}
+
+.review-card {
+    background: #fff7e5;
+    border: 1px solid #f3d078;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #78668e;
+    padding: 22px;
+}
+
+@media (max-width: 480px) {
+    .app { width: 95%; }
+    .panel { padding: 17px; }
+    .balloon { min-height: 105px; }
+    .balloon-wrap { min-height: 139px; }
+    .stat { font-size: 12px; padding: 9px; }
+    .steps { gap: 4px; }
+    .step { font-size: 10px; }
+    .result-table { font-size: 12px; }
+    .result-table td, .result-table th { padding: 11px 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<div class="bunting" aria-hidden="true">
+    <div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div>
+</div>
+
+<main class="app">
+
+    <header class="topbar">
+        <div class="brand">🎪 SCHOOL FESTIVAL</div>
+        <button class="sound-btn" id="soundBtn"
+                onclick="toggleSound()" aria-pressed="false">
+            🔇 Sound OFF
+        </button>
+    </header>
+
+    <div class="marquee">
+        <h1>🎈 Festival English!</h1>
+        <p>Learn it. Pop it. Use it!</p>
+    </div>
+
+    <div class="progress-area">
+        <div class="progress-label">
+            <span id="stageLabel">Welcome to the festival!</span>
+            <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track"
+             role="progressbar"
+             aria-label="Learning progress"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="steps">
+            <div class="step" id="step1">📖 Reading</div>
+            <div class="step" id="step2">🃏 Practice</div>
+            <div class="step" id="step3">🎈 Game</div>
+            <div class="step" id="step4">🏆 Mission</div>
+        </div>
+    </div>
+
+    <!-- WELCOME -->
+
+    <section class="panel center" id="welcome">
+        <div class="big-emoji">🎡</div>
+        <h2>Welcome to the English Booth!</h2>
+
+        <p class="subtitle">
+            Learn six useful English expressions<br>
+            and become a Balloon Challenge Champion!
+        </p>
+
+        <p class="korean">
+            6개의 영어 표현을 배우고 풍선 터뜨리기 게임에 도전하세요!
+        </p>
+
+        <div class="ticket">
+            <h3>★ ADMISSION TICKET ★</h3>
+            <p>🎪 Festival English Booth</p>
+            <p>⏱ About 10 minutes</p>
+            <p>🎯 6 Target Expressions</p>
+            <p>🎈 12 Balloon Challenges</p>
+            <p>🏆 6 Final Missions</p>
+        </div>
+
+        <button class="primary" onclick="startReading()">
+            Enter the Festival! →
+        </button>
+    </section>
+
+    <!-- STAGE 1 -->
+
+    <section class="panel hidden" id="reading">
+        <h2>📖 Stage 1. Festival Reading</h2>
+
+        <p class="subtitle">
+            Read the story. Tap the highlighted expressions
+            to discover their meanings.
+        </p>
+
+        <p class="korean">
+            지문을 읽고 강조된 표현을 눌러 뜻을 확인하세요.
+        </p>
+
+        <div class="reading-box">
+            <strong>Preparing for the School Festival</strong>
+            <br><br>
+
+            Our class is preparing for the school festival.
+            Mina is
+            <button class="target-word" onclick="showWord(0, this)">
+                in charge of
+            </button>
+            the English booth. She asked everyone to
+            <button class="target-word" onclick="showWord(1, this)">
+                take part in
+            </button>
+            a short quiz game. At first, the team could not
+            <button class="target-word" onclick="showWord(2, this)">
+                figure out
+            </button>
+            how to make the activity interesting. They decided to
+            <button class="target-word" onclick="showWord(3, this)">
+                work on
+            </button>
+            a mystery theme. After testing the game, they decided to
+            <button class="target-word" onclick="showWord(4, this)">
+                cut down on
+            </button>
+            long instructions. They hope these changes will
+            <button class="target-word" onclick="showWord(5, this)">
+                make a difference
+            </button>
+            for the students who visit the booth.
+        </div>
+
+        <div class="word-popup" id="wordPopup" aria-live="polite">
+            👆 Tap a pink expression to see its meaning!
+        </div>
+
+        <p class="center korean" id="readingCount">
+            Expressions discovered: 0 / 6
+        </p>
+
+        <div class="actions">
+            <button class="primary" id="readingNext"
+                    onclick="startFlashcards()" disabled>
+                Go to Flashcards →
+            </button>
+        </div>
+    </section>
+
+    <!-- STAGE 2 -->
+
+    <section class="panel hidden" id="practice">
+        <h2>🃏 Stage 2. Flashcard Practice</h2>
+
+        <p class="subtitle">
+            Think about the meaning first.
+            Then tap the card to check your answer.
+        </p>
+
+        <p class="korean">
+            표현의 뜻을 먼저 떠올린 후 카드를 눌러 확인하세요.
+        </p>
+
+        <div class="center card-count" id="cardCount"></div>
+
+        <div class="flashcard" id="flashcard"
+             role="button" tabindex="0"
+             onclick="flipCard()"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}">
+        </div>
+
+        <div class="dots" id="flashDots"></div>
+
+        <div class="actions">
+            <button class="secondary" id="prevCard"
+                    onclick="previousCard()">← Previous</button>
+
+            <button class="primary" id="nextCard"
+                    onclick="nextFlashcard()">Next Card →</button>
+        </div>
+    </section>
+
+    <!-- STAGE 3 -->
+
+    <section class="panel hidden" id="game">
+        <h2>🎈 Stage 3. Balloon Challenge</h2>
+
+        <p class="subtitle">
+            Choose the correct expression.
+            Throw your dart and pop the balloon!
+        </p>
+
+        <p class="korean">
+            정답이 적힌 풍선을 누르면 다트가 날아갑니다.
+        </p>
+
+        <div class="game-stats">
+            <div class="stat" id="gameCount">Round 1 / 12</div>
+            <div class="stat" id="gameScore">⭐ Score: 0</div>
+            <div class="stat" id="streakDisplay">🔥 Streak: 0</div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-type" id="questionType"></div>
+            <div class="question-text" id="questionText"></div>
+        </div>
+
+        <div class="awning"></div>
+
+        <div class="booth">
+            <div class="balloon-grid" id="balloonGrid"></div>
+
+            <div class="dart-launcher" id="dartLauncher">
+                🎯
+                <small>Choose a balloon to throw!</small>
+            </div>
+        </div>
+
+        <div class="feedback" id="gameFeedback" aria-live="polite">
+            🎪 Ready? Choose the best answer!
+        </div>
+
+        <div class="actions">
+            <button class="primary hidden" id="nextQuestion"
+                    onclick="advanceGame()">
+                Next Challenge →
+            </button>
+        </div>
+    </section>
+
+    <!-- STAGE 4 -->
+
+    <section class="panel hidden" id="mission">
+        <h2>🏆 Stage 4. Final Mission</h2>
+
+        <p class="subtitle">
+            Complete each sentence with an expression
+            you learned today. No balloons this time!
+        </p>
+
+        <p class="korean">
+            이번에는 선택지 없이 알맞은 표현을 직접 입력하세요.
+        </p>
+
+        <div class="game-stats">
+            <div class="stat" id="missionCount"></div>
+            <div class="stat" id="missionScore"></div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-type">USE IT YOURSELF!</div>
+            <div class="question-text" id="missionQuestion"></div>
+        </div>
+
+        <form id="missionForm" onsubmit="checkMission(event)">
+            <input class="final-input"
+                   id="missionInput"
+                   type="text"
+                   placeholder="Type the expression..."
+                   autocomplete="off"
+                   autocapitalize="none"
+                   spellcheck="false"
+                   aria-label="Your English expression">
+
+            <div class="actions">
+                <button type="button" class="secondary"
+                        id="hintBtn" onclick="showMissionHint()">
+                    💡 Hint
+                </button>
+
+                <button type="submit" class="primary" id="checkBtn">
+                    Check Answer
+                </button>
+            </div>
+        </form>
+
+        <div class="hint-text hidden" id="missionHint"></div>
+
+        <div class="feedback" id="missionFeedback" aria-live="polite">
+            You can do it! Think about the context.
+        </div>
+
+        <div class="actions">
+            <button class="primary hidden" id="nextMission"
+                    onclick="advanceMission()">
+                Next Mission →
+            </button>
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+
+    <section class="panel hidden" id="results">
+        <div class="center">
+            <div class="big-emoji">🏆</div>
+            <h2>Festival Complete!</h2>
+            <p class="subtitle" id="resultMessage"></p>
+
+            <div class="score-circle">
+                <strong id="totalScore">0</strong>
+                <span>out of 180</span>
+            </div>
+
+            <h3 id="resultTitle"></h3>
+        </div>
+
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>Expression</th>
+                    <th>Meaning</th>
+                    <th>Context</th>
+                    <th>Typing</th>
+                </tr>
+            </thead>
+            <tbody id="resultBody"></tbody>
+        </table>
+
+        <p class="korean center">
+            ✓ 첫 시도 정답 · △ 힌트 또는 재도전 활용
+        </p>
+
+        <div id="reviewArea"></div>
+
+        <div class="actions">
+            <button class="secondary" onclick="reviewFlashcards()">
+                🃏 Review Expressions
+            </button>
+
+            <button class="primary" onclick="restartActivity()">
+                🎪 Play Again
+            </button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        Festival English · Grade 8 EFL Learning Activity
+    </footer>
+
+</main>
+
+<script>
+
+/* ======================================
+   1. LEARNING CONTENT
+====================================== */
+
+const expressions = [
+    {
+        expression: "in charge of",
+        meaning: "~을 담당하는, 책임지는",
+        definition: "responsible for something",
+        icon: "📋",
+        example: "Jina is <strong>in charge of</strong> the music booth.",
+        translation: "지나는 음악 부스를 담당하고 있다.",
+        meaningQuestion: "Which expression means 'responsible for something'?",
+        contextQuestion: "Sora is responsible for the festival tickets. She is _____ the tickets.",
+        mission: "Minho is responsible for the school festival posters. He is _____ the posters."
+    },
+    {
+        expression: "take part in",
+        meaning: "~에 참여하다",
+        definition: "to join an activity",
+        icon: "🙋",
+        example: "Let's <strong>take part in</strong> the dance contest.",
+        translation: "댄스 대회에 참여하자.",
+        meaningQuestion: "Which expression means 'to join an activity'?",
+        contextQuestion: "Many students want to join the talent show. They want to _____ the show.",
+        mission: "I want to join the school singing contest. I want to _____ the contest."
+    },
+    {
+        expression: "figure out",
+        meaning: "알아내다, 해결하다",
+        definition: "to understand or find the answer to something",
+        icon: "🧩",
+        example: "Can you <strong>figure out</strong> the secret code?",
+        translation: "너는 비밀 암호를 알아낼 수 있니?",
+        meaningQuestion: "Which expression means 'to understand or find the answer to something'?",
+        contextQuestion: "We don't know the answer to this puzzle. Let's try to _____ the answer.",
+        mission: "The door has a secret password. We need to _____ the password."
+    },
+    {
+        expression: "work on",
+        meaning: "~에 힘쓰다, 작업하다",
+        definition: "to spend time doing or improving something",
+        icon: "🎨",
+        example: "We need to <strong>work on</strong> our festival decorations.",
+        translation: "우리는 축제 장식 작업을 해야 한다.",
+        meaningQuestion: "Which expression means 'to spend time doing or improving something'?",
+        contextQuestion: "Our dance performance needs more practice. We should _____ our dance moves.",
+        mission: "Our festival poster is not finished yet. Let's _____ the poster this afternoon."
+    },
+    {
+        expression: "cut down on",
+        meaning: "~을 줄이다",
+        definition: "to reduce the amount of something",
+        icon: "✂️",
+        example: "Let's <strong>cut down on</strong> plastic cups at the festival.",
+        translation: "축제에서 플라스틱 컵 사용을 줄이자.",
+        meaningQuestion: "Which expression means 'to reduce the amount of something'?",
+        contextQuestion: "We use too much paper at our booth. We should _____ paper use.",
+        mission: "Our booth produces too much trash. We need to _____ waste."
+    },
+    {
+        expression: "make a difference",
+        meaning: "변화를 가져오다, 긍정적인 영향을 주다",
+        definition: "to have an important or positive effect",
+        icon: "🌟",
+        example: "Small acts of kindness can <strong>make a difference</strong>.",
+        translation: "작은 친절도 긍정적인 변화를 가져올 수 있다.",
+        meaningQuestion: "Which expression means 'to have an important or positive effect'?",
+        contextQuestion: "Helping younger students can improve their school life. Your help can _____.",
+        mission: "Even a small donation can improve someone's life. It can _____."
+    }
+];
+
+/* ======================================
+   2. ACTIVITY STATE
+====================================== */
+
+const $ = id => document.getElementById(id);
+
+const screens = [
+    "welcome", "reading", "practice",
+    "game", "mission", "results"
+];
+
+let discovered = new Set();
+let learnedCards = new Set();
+
+let flashIndex = 0;
+let flashRevealed = false;
+let reviewing = false;
+
+let gameQuestions = [];
+let gameIndex = 0;
+let gameScore = 0;
+let streak = 0;
+let gameAttempts = 0;
+let gameLocked = false;
+let gameSolved = false;
+
+let missionOrder = [];
+let missionIndex = 0;
+let missionScore = 0;
+let missionAttempts = 0;
+let missionHintUsed = false;
+let missionSolved = false;
+
+let activityVersion = 0;
+
+let records = createRecords();
+
+function createRecords() {
+    return expressions.map(() => ({
+        meaning: null,
+        context: null,
+        typing: null
+    }));
+}
+
+function shuffle(array) {
+    const copy = [...array];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+}
+
+function showScreen(id) {
+    screens.forEach(screen => {
+        $(screen).classList.toggle("hidden", screen !== id);
+    });
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function setProgress(percent, stage, label) {
+    const value = Math.max(0, Math.min(100, Math.round(percent)));
+
+    $("progressFill").style.width = value + "%";
+    $("progressPercent").textContent = value + "%";
+    $("stageLabel").textContent = label;
+
+    document.querySelector(".progress-track")
+        .setAttribute("aria-valuenow", value);
+
+    for (let i = 1; i <= 4; i++) {
+        $("step" + i).classList.toggle("active", i === stage);
+        $("step" + i).classList.toggle("done", i < stage);
+    }
+}
+
+/* ======================================
+   3. SOUND EFFECTS
+====================================== */
+
+let soundEnabled = false;
+let audioContext = null;
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+
+    $("soundBtn").textContent = soundEnabled
+        ? "🔊 Sound ON"
+        : "🔇 Sound OFF";
+
+    $("soundBtn").setAttribute("aria-pressed", soundEnabled);
+
+    if (soundEnabled) {
+        playSound("correct");
+    }
+}
+
+function playSound(type) {
+    if (!soundEnabled) return;
+
+    try {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!audioContext) {
+            audioContext = new AudioContextClass();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume().catch(() => {});
+        }
+
+        const notes = type === "correct"
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : [330, 247];
+
+        notes.forEach((frequency, i) => {
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            const start = audioContext.currentTime + i * 0.09;
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
+
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.07, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.start(start);
+            oscillator.stop(start + 0.19);
+        });
+    } catch (error) {
+        // The activity still works if audio is unavailable.
+    }
+}
+
+/* ======================================
+   4. FIREWORKS
+====================================== */
+
+const canvas = $("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationRunning = false;
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function burst(x, y, count = 65) {
+    if (reducedMotion || !ctx) return;
+
+    const colors = [
+        "#ff4d8d", "#ffcc00", "#8b5cf6",
+        "#38bdf8", "#22c55e", "#fb923c", "#ffffff"
+    ];
+
+    for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 7;
+
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.015,
+            size: 2 + Math.random() * 4,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+
+    if (!animationRunning) {
+        animationRunning = true;
+        requestAnimationFrame(animateFireworks);
+    }
+}
+
+function celebrate() {
+    burst(window.innerWidth * .25, window.innerHeight * .30);
+    burst(window.innerWidth * .75, window.innerHeight * .30);
+    burst(window.innerWidth * .50, window.innerHeight * .20);
+}
+
+function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.07;
+        p.vx *= 0.99;
+        p.life -= p.decay;
+
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+
+    if (particles.length) {
+        requestAnimationFrame(animateFireworks);
+    } else {
+        animationRunning = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+}
+
+/* ======================================
+   5. STAGE 1: READING
+====================================== */
+
+function startReading() {
+    showScreen("reading");
+    setProgress(0, 1, "Stage 1: Festival Reading");
+}
+
+function showWord(index, button) {
+    const item = expressions[index];
+
+    discovered.add(index);
+    button.classList.add("seen");
+
+    $("wordPopup").innerHTML = `
+        <strong>${item.icon} ${item.expression}</strong><br>
+        ${item.meaning}<br>
+        <span class="korean">${item.definition}</span>
+    `;
+
+    $("readingCount").textContent =
+        `Expressions discovered: ${discovered.size} / 6`;
+
+    $("readingNext").disabled = discovered.size !== 6;
+
+    setProgress(
+        discovered.size / 6 * 15,
+        1,
+        "Stage 1: Festival Reading"
+    );
+}
+
+/* ======================================
+   6. STAGE 2: FLASHCARDS
+====================================== */
+
+function startFlashcards() {
+    flashIndex = 0;
+    flashRevealed = false;
+    reviewing = false;
+
+    showScreen("practice");
+    renderFlashcard();
+}
+
+function renderFlashcard() {
+    const item = expressions[flashIndex];
+
+    $("cardCount").textContent = `Card ${flashIndex + 1} / 6`;
+
+    $("flashcard").classList.toggle("revealed", flashRevealed);
+
+    if (!flashRevealed) {
+        $("flashcard").innerHTML = `
+            <div class="flash-icon">${item.icon}</div>
+            <div class="flash-expression">${item.expression}</div>
+            <p>What does it mean?</p>
+            <p class="korean">뜻을 떠올려 보세요.</p>
+            <p><strong>👆 Tap to reveal!</strong></p>
+        `;
+    } else {
+        $("flashcard").innerHTML = `
+            <div class="flash-icon">${item.icon}</div>
+            <div class="flash-expression">${item.expression}</div>
+            <div class="flash-meaning">${item.meaning}</div>
+            <div class="flash-definition">${item.definition}</div>
+
+            <div class="example-box">
+                <div class="korean">EXAMPLE</div>
+                ${item.example}
+                <br>
+                <span class="korean">${item.translation}</span>
+            </div>
+
+            <p class="korean">Tap again to hide the meaning.</p>
+        `;
+    }
+
+    $("prevCard").disabled = flashIndex === 0;
+
+    $("nextCard").disabled = !learnedCards.has(flashIndex);
+
+    $("nextCard").textContent = flashIndex === 5
+        ? (reviewing ? "Back to Results →" : "Start Balloon Game! 🎈")
+        : "Next Card →";
+
+    $("flashDots").innerHTML = expressions.map((_, i) => `
+        <div class="dot
+            ${learnedCards.has(i) ? "learned" : ""}
+            ${i === flashIndex ? "current" : ""}">
+        </div>
+    `).join("");
+
+    if (!reviewing) {
+        setProgress(
+            15 + learnedCards.size / 6 * 20,
+            2,
+            "Stage 2: Flashcard Practice"
+        );
+    }
+}
+
+function flipCard() {
+    flashRevealed = !flashRevealed;
+
+    if (flashRevealed) {
+        learnedCards.add(flashIndex);
+    }
+
+    renderFlashcard();
+}
+
+function previousCard() {
+    if (flashIndex > 0) {
+        flashIndex--;
+        flashRevealed = false;
+        renderFlashcard();
+    }
+}
+
+function nextFlashcard() {
+    if (!learnedCards.has(flashIndex)) return;
+
+    if (flashIndex < 5) {
+        flashIndex++;
+        flashRevealed = false;
+        renderFlashcard();
+    } else if (reviewing) {
+        reviewing = false;
+        showResults(false);
+    } else {
+        startGame();
+    }
+}
+
+/* ======================================
+   7. STAGE 3: BALLOON GAME
+====================================== */
+
+function startGame() {
+    const meaningQuestions = expressions.map((item, index) => ({
+        id: index,
+        type: "meaning",
+        text: item.meaningQuestion
+    }));
+
+    const contextQuestions = expressions.map((item, index) => ({
+        id: index,
+        type: "context",
+        text: item.contextQuestion
+    }));
+
+    gameQuestions = [
+        ...shuffle(meaningQuestions),
+        ...shuffle(contextQuestions)
+    ];
+
+    gameIndex = 0;
+    gameScore = 0;
+    streak = 0;
+
+    showScreen("game");
+    renderGame();
+}
+
+function renderGame() {
+    gameAttempts = 0;
+    gameLocked = false;
+    gameSolved = false;
+
+    const question = gameQuestions[gameIndex];
+
+    $("gameCount").textContent =
+        `Round ${gameIndex + 1} / ${gameQuestions.length}`;
+
+    $("gameScore").textContent = `⭐ Score: ${gameScore}`;
+    $("streakDisplay").textContent = `🔥 Streak: ${streak}`;
+
+    $("questionType").textContent = question.type === "meaning"
+        ? "ROUND A · FIND THE MEANING"
+        : "ROUND B · COMPLETE THE SENTENCE";
+
+    $("questionText").textContent = question.text;
+
+    $("gameFeedback").className = "feedback";
+    $("gameFeedback").textContent =
+        "🎯 Choose the balloon with the best expression.";
+
+    $("nextQuestion").classList.add("hidden");
+
+    $("nextQuestion").textContent =
+        gameIndex === gameQuestions.length - 1
+        ? "Go to Final Mission →"
+        : "Next Challenge →";
+
+    const distractors = shuffle(
+        expressions.map((_, i) => i).filter(i => i !== question.id)
+    ).slice(0, 3);
+
+    const options = shuffle([question.id, ...distractors]);
+
+    const colors = ["red", "blue", "yellow", "green"];
+
+    $("balloonGrid").innerHTML = options.map((id, i) => `
+        <div class="balloon-wrap">
+            <button class="balloon ${colors[i]}"
+                    onclick="chooseBalloon(${id}, this)">
+                ${expressions[id].expression}
+            </button>
+            <div class="balloon-string"></div>
+        </div>
+    `).join("");
+
+    setProgress(
+        35 + gameIndex / 12 * 40,
+        3,
+        "Stage 3: Balloon Challenge"
+    );
+}
+
+function flyDart(target, callback) {
+    const launcher = $("dartLauncher").getBoundingClientRect();
+    const destination = target.getBoundingClientRect();
+
+    const dart = document.createElement("div");
+
+    dart.className = "flying-dart";
+    dart.textContent = "🎯";
+
+    dart.style.left = launcher.left + launcher.width / 2 - 18 + "px";
+    dart.style.top = launcher.top + "px";
+
+    document.body.appendChild(dart);
+
+    const version = activityVersion;
+
+    if (reducedMotion) {
+        dart.remove();
+        callback();
+        return;
+    }
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            dart.style.left =
+                destination.left + destination.width / 2 - 18 + "px";
+
+            dart.style.top =
+                destination.top + destination.height / 2 - 18 + "px";
+        });
+    });
+
+    setTimeout(() => {
+        dart.remove();
+
+        if (version === activityVersion) {
+            callback();
+        }
+    }, 300);
+}
+
+function chooseBalloon(selectedId, button) {
+    if (gameLocked || gameSolved || button.disabled) return;
+
+    gameLocked = true;
+
+    const question = gameQuestions[gameIndex];
+    const item = expressions[question.id];
+
+    gameAttempts++;
+
+    flyDart(button, () => {
+
+        if (selectedId === question.id) {
+            gameSolved = true;
+
+            const firstTry = gameAttempts === 1;
+            const points = firstTry ? 10 : 5;
+
+            gameScore += points;
+
+            records[question.id][question.type] = firstTry;
+
+            if (firstTry) {
+                streak++;
+            }
+
+            const rect = button.getBoundingClientRect();
+
+            burst(
+                rect.left + rect.width / 2,
+                rect.top + rect.height / 2,
+                75
+            );
+
+            celebrate();
+            playSound("correct");
+
+            button.classList.add("popped");
+
+            const wrapper = button.parentElement;
+            wrapper.querySelector(".balloon-string").style.visibility = "hidden";
+
+            const star = document.createElement("span");
+            star.className = "pop-star";
+            star.textContent = "💥";
+            wrapper.appendChild(star);
+
+            document.querySelectorAll(".balloon").forEach(balloon => {
+                balloon.disabled = true;
+            });
+
+            $("gameFeedback").className = "feedback correct";
+
+            $("gameFeedback").innerHTML = `
+                <strong>🎉 Great job! +${points} points!</strong><br>
+                <strong>${item.expression}</strong> = ${item.meaning}<br>
+                ${item.definition}
+            `;
+
+            $("gameScore").textContent = `⭐ Score: ${gameScore}`;
+            $("streakDisplay").textContent = `🔥 Streak: ${streak}`;
+
+            $("nextQuestion").classList.remove("hidden");
+
+            setProgress(
+                35 + (gameIndex + 1) / 12 * 40,
+                3,
+                "Stage 3: Balloon Challenge"
+            );
+
+        } else {
+            streak = 0;
+
+            button.classList.add("wrong");
+            button.disabled = true;
+
+            playSound("wrong");
+
+            $("streakDisplay").textContent = "🔥 Streak: 0";
+
+            $("gameFeedback").className = "feedback incorrect";
+
+            const hint = question.type === "meaning"
+                ? `It means "${item.meaning}".`
+                : `Think of an expression meaning "${item.definition}".`;
+
+            $("gameFeedback").innerHTML = `
+                <strong>Almost! Try another balloon.</strong><br>
+                💡 Hint: ${hint}
+            `;
+
+            gameLocked = false;
+        }
+    });
+}
+
+function advanceGame() {
+    if (!gameSolved) return;
+
+    gameIndex++;
+
+    if (gameIndex >= gameQuestions.length) {
+        startMission();
+    } else {
+        renderGame();
+    }
+}
+
+/* ======================================
+   8. STAGE 4: PRODUCTIVE PRACTICE
+====================================== */
+
+function startMission() {
+    missionOrder = shuffle(expressions.map((_, i) => i));
+    missionIndex = 0;
+    missionScore = 0;
+
+    showScreen("mission");
+    renderMission();
+}
+
+function renderMission() {
+    missionAttempts = 0;
+    missionHintUsed = false;
+    missionSolved = false;
+
+    const item = expressions[missionOrder[missionIndex]];
+
+    $("missionCount").textContent =
+        `Mission ${missionIndex + 1} / 6`;
+
+    $("missionScore").textContent =
+        `⭐ Score: ${gameScore + missionScore}`;
+
+    $("missionQuestion").textContent = item.mission;
+
+    $("missionInput").value = "";
+    $("missionInput").disabled = false;
+
+    $("checkBtn").disabled = false;
+    $("hintBtn").disabled = false;
+
+    $("missionHint").classList.add("hidden");
+    $("missionHint").textContent = "";
+
+    $("missionFeedback").className = "feedback";
+    $("missionFeedback").textContent =
+        "Think about the context and type the expression.";
+
+    $("nextMission").classList.add("hidden");
+
+    $("nextMission").textContent = missionIndex === 5
+        ? "See My Results 🏆"
+        : "Next Mission →";
+
+    setProgress(
+        75 + missionIndex / 6 * 25,
+        4,
+        "Stage 4: Final Mission"
+    );
+}
+
+function showMissionHint() {
+    if (missionSolved) return;
+
+    missionHintUsed = true;
+
+    const item = expressions[missionOrder[missionIndex]];
+
+    const pattern = item.expression.split(" ").map(word =>
+        word[0] + "_".repeat(word.length - 1)
+    ).join(" ");
+
+    $("missionHint").classList.remove("hidden");
+
+    $("missionHint").innerHTML = `
+        💡 ${item.meaning}<br>
+        <strong>${pattern}</strong>
+    `;
+}
+
+function normalizeAnswer(text) {
+    return text
+        .toLowerCase()
+        .trim()
+        .replace(/[.!?]+$/, "")
+        .trim()
+        .replace(/\s+/g, " ");
+}
+
+function checkMission(event) {
+    event.preventDefault();
+
+    if (missionSolved) return;
+
+    const id = missionOrder[missionIndex];
+    const item = expressions[id];
+
+    const answer = normalizeAnswer($("missionInput").value);
+
+    if (!answer) {
+        $("missionFeedback").className = "feedback incorrect";
+        $("missionFeedback").textContent =
+            "Please type an expression first.";
+        return;
+    }
+
+    missionAttempts++;
+
+    if (answer === item.expression) {
+        const independent =
+            missionAttempts === 1 && !missionHintUsed;
+
+        const points = independent ? 10 : 5;
+
+        missionScore += points;
+        records[id].typing = independent;
+
+        finishMission(
+            true,
+            `🎉 Excellent! +${points} points!`,
+            item
+        );
+
+    } else {
+        playSound("wrong");
+
+        $("missionFeedback").className = "feedback incorrect";
+
+        if (missionAttempts === 1) {
+            showMissionHint();
+
+            $("missionFeedback").innerHTML = `
+                <strong>Not quite. Try once more!</strong><br>
+                Check the hint and your spelling.
+            `;
+
+            $("missionInput").focus();
+
+        } else {
+            records[id].typing = false;
+
+            finishMission(
+                false,
+                "Good effort! Remember this expression.",
+                item
+            );
+        }
+    }
+}
+
+function finishMission(correct, message, item) {
+    missionSolved = true;
+
+    $("missionInput").disabled = true;
+    $("checkBtn").disabled = true;
+    $("hintBtn").disabled = true;
+
+    $("missionFeedback").className =
+        correct ? "feedback correct" : "feedback incorrect";
+
+    const completedSentence = item.mission.replace(
+        "_____",
+        `<strong>${item.expression}</strong>`
+    );
+
+    $("missionFeedback").innerHTML = `
+        <strong>${message}</strong><br>
+        ${completedSentence}<br>
+        <span>${item.meaning}</span>
+    `;
+
+    if (correct) {
+        celebrate();
+        playSound("correct");
+    }
+
+    $("missionScore").textContent =
+        `⭐ Score: ${gameScore + missionScore}`;
+
+    $("nextMission").classList.remove("hidden");
+
+    setProgress(
+        75 + (missionIndex + 1) / 6 * 25,
+        4,
+        "Stage 4: Final Mission"
+    );
+}
+
+function advanceMission() {
+    if (!missionSolved) return;
+
+    missionIndex++;
+
+    if (missionIndex >= missionOrder.length) {
+        showResults(true);
+    } else {
+        renderMission();
+    }
+}
+
+/* ======================================
+   9. RESULTS AND REVIEW
+====================================== */
+
+function statusMark(value) {
+    if (value === true) {
+        return '<span class="status-good">✓</span>';
+    }
+
+    if (value === false) {
+        return '<span class="status-review">△</span>';
+    }
+
+    return "—";
+}
+
+function showResults(withCelebration = true) {
+    showScreen("results");
+
+    setProgress(100, 5, "All stages completed!");
+
+    const total = gameScore + missionScore;
+
+    $("totalScore").textContent = total;
+
+    if (total >= 160) {
+        $("resultTitle").textContent = "🌟 Festival English Champion!";
+        $("resultMessage").textContent =
+            "Amazing! You can understand and use the expressions very well.";
+    } else if (total >= 120) {
+        $("resultTitle").textContent = "🎈 Balloon Master!";
+        $("resultMessage").textContent =
+            "Great work! Review a few expressions to become even better.";
+    } else {
+        $("resultTitle").textContent = "🎪 Festival Explorer!";
+        $("resultMessage").textContent =
+            "Well done for finishing! Keep practicing the expressions.";
+    }
+
+    $("resultBody").innerHTML = expressions.map((item, i) => `
+        <tr>
+            <td>${item.expression}</td>
+            <td>${statusMark(records[i].meaning)}</td>
+            <td>${statusMark(records[i].context)}</td>
+            <td>${statusMark(records[i].typing)}</td>
+        </tr>
+    `).join("");
+
+    const reviewItems = expressions.filter((_, i) =>
+        records[i].meaning !== true ||
+        records[i].context !== true ||
+        records[i].typing !== true
+    );
+
+    if (reviewItems.length === 0) {
+        $("reviewArea").innerHTML = `
+            <div class="feedback correct">
+                🎉 You answered all 18 questions correctly
+                on your first try without hints!
+            </div>
+        `;
+    } else {
+        $("reviewArea").innerHTML = `
+            <h3>💡 Expressions to Review</h3>
+            ${reviewItems.map(item => `
+                <div class="review-card">
+                    <strong>${item.icon} ${item.expression}</strong><br>
+                    ${item.meaning}<br>
+                    ${item.example}
+                </div>
+            `).join("")}
+        `;
+    }
+
+    if (withCelebration) {
+        celebrate();
+        playSound("correct");
+    }
+}
+
+function reviewFlashcards() {
+    reviewing = true;
+    flashIndex = 0;
+    flashRevealed = false;
+
+    showScreen("practice");
+    renderFlashcard();
+}
+
+function restartActivity() {
+    activityVersion++;
+
+    discovered = new Set();
+    learnedCards = new Set();
+
+    flashIndex = 0;
+    flashRevealed = false;
+    reviewing = false;
+
+    gameQuestions = [];
+    gameIndex = 0;
+    gameScore = 0;
+    streak = 0;
+    gameAttempts = 0;
+    gameLocked = false;
+    gameSolved = false;
+
+    missionOrder = [];
+    missionIndex = 0;
+    missionScore = 0;
+    missionAttempts = 0;
+    missionHintUsed = false;
+    missionSolved = false;
+
+    records = createRecords();
+
+    document.querySelectorAll(".target-word").forEach(button => {
+        button.classList.remove("seen");
+    });
+
+    $("wordPopup").textContent =
+        "👆 Tap a pink expression to see its meaning!";
+
+    $("readingCount").textContent =
+        "Expressions discovered: 0 / 6";
+
+    $("readingNext").disabled = true;
+
+    particles = [];
+
+    document.querySelectorAll(".flying-dart").forEach(dart => {
+        dart.remove();
+    });
+
+    setProgress(0, 0, "Welcome to the festival!");
+    showScreen("welcome");
+}
+
+</script>
+</body>
+</html>
